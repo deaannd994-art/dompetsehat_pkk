@@ -1,47 +1,31 @@
 @extends('layouts.app')
 
 @section('title', 'Beranda')
+@section('page_title', 'Beranda')
+@section('page_subtitle', "Assalamu'alaikum, ".$shell['greeting_name'].' 👋')
 
 @section('content')
-<div class="home-header">
-  <div class="greeting-wrap">
-    <div class="avatar-circle" id="home-avatar" aria-hidden="true">{{ $shell['initials'] }}</div>
-    <div>
-      <h1 class="greeting-title" id="home-greeting-title">Assalamu'alaikum, {{ $shell['greeting_name'] }} 👋</h1>
-      <div class="pkk-chip">
-        <span>🌸</span>
-        <span id="home-pkk-name">{{ $shell['group_name'] }}</span>
-      </div>
-    </div>
-  </div>
-  <div class="header-actions">
-    <button type="button" class="icon-btn" data-open-modal="modal-help" aria-label="Panduan singkat">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-    </button>
-    <button type="button" class="icon-btn" data-open-modal="modal-notif" aria-label="Notifikasi">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-      <span class="notif-dot" aria-hidden="true"></span>
-    </button>
-  </div>
-</div>
-
-<div class="stack-md">
-  <div class="desktop-grid-hero">
+<div class="home-dashboard">
+  <div class="home-hero-grid">
+    {{-- Hero Card: Skor Kesehatan Keuangan --}}
     <article class="card card-elevated {{ $health['tint_class'] }} hero-score-card" id="home-hero-card">
       <div class="hero-top">
         <span class="hero-label">Kesehatan Keuangan Bulan Ini</span>
         <span class="pill {{ $health['pill_class'] }}" id="home-status-pill">● {{ $health['label'] }}</span>
       </div>
 
-      <div class="gauge-container">
-        <svg class="gauge-svg" viewBox="0 0 220 125" aria-hidden="true">
-          <path d="M 22 110 A 88 88 0 0 1 198 110" fill="none" stroke="#E2ECE7" stroke-width="18" stroke-linecap="round" />
-          <path d="M 22 110 A 88 88 0 0 1 198 110" fill="none" stroke="{{ $health['color'] }}" stroke-width="18" stroke-linecap="round" stroke-dasharray="{{ $health['gauge_arc_length'] }}" stroke-dashoffset="{{ $health['gauge_dashoffset'] }}" id="home-gauge-arc" style="transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;" />
-        </svg>
-        <div class="gauge-center">
-          <div class="gauge-score" id="home-score-num" style="color: {{ $health['color'] }};">{{ $health['score'] }}<span style="font-size:15px;font-weight:600;color:var(--text-muted);">/100</span></div>
-          <div class="gauge-status-text" id="home-status-label" style="color: {{ $health['color'] }};">{{ $health['sub_label'] }}</div>
+      {{-- Clean Semi-Donut Gauge (Zero Overlap) --}}
+      <div class="gauge-wrap">
+        <div class="gauge-arc-box">
+          <svg class="gauge-svg" viewBox="0 0 220 124" aria-hidden="true">
+            <path d="M 22 108 A 88 88 0 0 1 198 108" fill="none" stroke="#DCE8E2" stroke-width="18" stroke-linecap="round" />
+            <path d="M 22 108 A 88 88 0 0 1 198 108" fill="none" stroke="{{ $health['color'] }}" stroke-width="18" stroke-linecap="round" stroke-dasharray="{{ $health['gauge_arc_length'] }}" stroke-dashoffset="{{ $health['gauge_dashoffset'] }}" id="home-gauge-arc" style="transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;" />
+          </svg>
+          <div class="gauge-score" id="home-score-num" style="color: {{ $health['color'] }};">
+            {{ $health['score'] }}<span>/100</span>
+          </div>
         </div>
+        <div class="gauge-status-text" id="home-status-label" style="color: {{ $health['color'] }};">{{ $health['sub_label'] }}</div>
       </div>
 
       <div class="hero-advice-box" id="home-advice-box">
@@ -65,8 +49,9 @@
       </div>
     </article>
 
-    <div class="stack-md">
-      <div>
+    {{-- Right Column: Shortcuts + Weekly Savings --}}
+    <div class="home-side-stack">
+      <section aria-label="Pintasan cepat">
         <div class="section-header" style="margin-bottom: 10px;">
           <h2 class="section-title">Mau Mulai dari Mana, Bu?</h2>
         </div>
@@ -92,12 +77,12 @@
             <span class="shortcut-label">Tantangan Nabung PKK</span>
           </a>
         </div>
-      </div>
+      </section>
 
-      <article class="card card-elevated">
+      <article class="card card-elevated weekly-progress-card">
         <div class="weekly-card-top">
           <div>
-            <div style="font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-bottom: 3px;">Tabungan Minggu {{ $savings['active_display_week'] }}</div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px;">Tabungan Minggu {{ $savings['active_display_week'] }}</div>
             <div>
               <span class="weekly-amount" id="home-saved-amount">{{ $savings['formatted']['saved_current_week'] }}</span>
               <span class="weekly-target" id="home-weekly-target"> / {{ $savings['formatted']['weekly_target'] }}</span>
@@ -109,7 +94,7 @@
         <div class="progress-track" style="margin-bottom: 8px;">
           <div class="progress-fill" id="home-weekly-bar" style="width: {{ $savings['weekly_pct'] }}%;"></div>
         </div>
-        <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-secondary); margin-bottom:14px;">
+        <div class="weekly-meta-row">
           <span id="home-weekly-pct">{{ $savings['weekly_pct'] >= 100 ? '🎉 Target minggu ini tercapai!' : $savings['weekly_pct'].'% tercapai minggu ini' }}</span>
           <span id="home-weekly-rem">{{ $savings['weekly_remaining'] === 0 ? 'Hebat, '.$savings['user_name'].'!' : 'Kurang '.$savings['formatted']['weekly_remaining'].' lagi' }}</span>
         </div>
@@ -126,7 +111,7 @@
     <section class="tips-carousel-wrap" aria-label="Tips cepat harian anti-pinjol">
       <div class="section-header">
         <h2 class="section-title">Tips Cepat Harian Anti-Pinjol</h2>
-        <a href="{{ route('design-system') }}" class="pill pill-neutral" style="font-size:12px;">🎨 Lihat Design System</a>
+        <a href="{{ route('simulation.index') }}" class="pill pill-sehat" style="font-size:12.5px;">Buka Simulasi Pinjol →</a>
       </div>
       <div class="tip-card" id="tip-card">
         <div class="tip-tag" id="tip-tag">{{ $tips[0]->tag }}</div>

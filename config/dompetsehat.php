@@ -3,14 +3,6 @@
 return [
     /*
     |--------------------------------------------------------------------------
-    | Prototype / Demo Toolbar
-    |--------------------------------------------------------------------------
-    | Set SHOW_PROTO_TOOLBAR=false in production when deploying for citizens.
-    */
-    'show_proto_toolbar' => (bool) env('SHOW_PROTO_TOOLBAR', true),
-
-    /*
-    |--------------------------------------------------------------------------
     | Financial Health Thresholds (%)
     |--------------------------------------------------------------------------
     */

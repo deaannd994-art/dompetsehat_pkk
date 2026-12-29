@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Cek Kesehatan Keuangan')
+@section('page_title', 'Cek Keuangan')
+@section('page_subtitle', 'Pantau batas aman cicilan keluarga')
 
 @section('content')
 <div class="page-title-block">

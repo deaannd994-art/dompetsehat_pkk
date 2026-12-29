@@ -95,7 +95,7 @@
 
   <form action="{{ route('guest.enter') }}" method="POST">
     @csrf
-    <button type="submit" class="btn btn-outline btn-block" style="font-size:14px;">Coba Langsung Tanpa Daftar (Mode Tamu)</button>
+    <button type="submit" class="btn btn-outline btn-block" style="font-size:14px;">Lanjut sebagai Mode Tamu</button>
   </form>
 
   <div class="privacy-note">

@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Simulasi Jebakan Pinjol')
+@section('page_title', 'Simulasi Pinjol')
+@section('page_subtitle', 'Bandingkan bunga koperasi, legal & ilegal')
 
 @section('content')
 <div class="page-title-block">

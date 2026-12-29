@@ -51,7 +51,6 @@ class AppServiceProvider extends ServiceProvider
             'financial-check',
             'loan-simulation',
             'savings',
-            'design-system',
             'admin.*',
         ], function ($view): void {
             $user = Auth::user();
@@ -103,7 +102,6 @@ class AppServiceProvider extends ServiceProvider
                 'group_name' => $groupName,
                 'group_active_members' => $groupActiveMembers,
                 'announcements' => $announcements,
-                'show_proto_toolbar' => (bool) config('dompetsehat.show_proto_toolbar', true),
                 'ojk' => config('dompetsehat.ojk'),
             ]);
         });

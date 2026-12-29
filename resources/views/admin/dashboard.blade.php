@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Panel Pengurus PKK')
+@section('page_title', 'Panel Pengurus')
+@section('page_subtitle', 'Ringkasan agregat anonim kelompok PKK')
 
 @section('content')
 <div class="page-title-block">

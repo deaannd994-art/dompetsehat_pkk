@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Kelola Kelompok PKK')
+@section('page_title', 'Kelompok PKK')
+@section('page_subtitle', 'Atur target dana darurat & saldo awal')
 
 @section('content')
 <div class="page-title-block">

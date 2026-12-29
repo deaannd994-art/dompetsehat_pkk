@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Kelola Tips Harian')
+@section('page_title', 'Tips Harian')
+@section('page_subtitle', 'Kelola edukasi anti-pinjol di Beranda')
 
 @section('content')
 <div class="page-title-block">

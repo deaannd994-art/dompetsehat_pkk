@@ -178,8 +178,8 @@ class SavingsChallengeService
         if ($community === null) {
             $community = $leaderboard[0] ?? [
                 'id' => null,
-                'name' => 'Kelompok PKK Desa Panongan',
-                'slug' => 'pkk-desa-panongan',
+                'name' => 'Kelompok PKK & Keluarga',
+                'slug' => 'kelompok-pkk-keluarga',
                 'total' => 0,
                 'target' => 10000000,
                 'pct' => 0,

@@ -28,12 +28,37 @@ class RoutesAndSecurityTest extends TestCase
             '/cek-keuangan',
             '/simulasi-pinjol',
             '/nabung-pkk',
-            '/design-system',
-            '/showcase',
         ];
 
         foreach ($urls as $url) {
             $this->get($url)->assertOk();
+        }
+    }
+
+    public function test_prototype_routes_are_removed(): void
+    {
+        $this->get('/showcase')->assertNotFound();
+        $this->get('/design-system')->assertNotFound();
+    }
+
+    public function test_pages_contain_no_prototype_or_specific_location_text(): void
+    {
+        $forbidden = [
+            'Kanvas 7 Frame',
+            'HP 390×844',
+            '01. Masuk',
+            '03. Beranda',
+            'Lihat Design System',
+            'Panongan',
+            'Cirebon',
+            'Universitas Kuningan',
+        ];
+
+        foreach (['/', '/cek-keuangan', '/simulasi-pinjol', '/nabung-pkk'] as $url) {
+            $response = $this->get($url)->assertOk();
+            foreach ($forbidden as $term) {
+                $response->assertDontSee($term);
+            }
         }
     }
 

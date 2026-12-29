@@ -112,42 +112,28 @@
   }
 
   // --------------------------------------------------------------------------
-  // Toolbar View Mode Persistence (Responsif | HP 390×844)
+  // Dismissible Guest Banner (session-scoped)
   // --------------------------------------------------------------------------
-  function applyViewMode(mode, persist = true) {
-    if (document.body.classList.contains('showcase-page')) return;
+  function initGuestBanner() {
+    const banner = document.getElementById('guest-banner');
+    const closeBtn = document.getElementById('btn-dismiss-guest-banner');
+    if (!banner) return;
 
-    const normalized = mode === 'mobile' ? 'mobile' : 'responsive';
-    document.body.classList.toggle('mode-mobile-frame', normalized === 'mobile');
-
-    document.querySelectorAll('[data-viewmode]').forEach((btn) => {
-      if (btn.dataset.viewmode === 'canvas') return;
-      btn.classList.toggle('active', btn.dataset.viewmode === normalized);
-    });
-
-    if (persist) {
-      try {
-        localStorage.setItem('ds_viewmode', normalized);
-      } catch {
-        // Ignore storage errors in private mode
-      }
-    }
-  }
-
-  function initViewMode() {
-    if (document.body.classList.contains('showcase-page')) return;
-
-    let saved = 'responsive';
     try {
-      saved = localStorage.getItem('ds_viewmode') || 'responsive';
+      if (sessionStorage.getItem('ds_guest_banner_dismissed') === '1') {
+        banner.style.display = 'none';
+      }
     } catch {
-      saved = 'responsive';
+      // Ignore storage restrictions
     }
-    applyViewMode(saved, false);
 
-    document.querySelectorAll('[data-viewmode]').forEach((btn) => {
-      if (btn.dataset.viewmode === 'canvas') return;
-      btn.addEventListener('click', () => applyViewMode(btn.dataset.viewmode, true));
+    closeBtn?.addEventListener('click', () => {
+      banner.style.display = 'none';
+      try {
+        sessionStorage.setItem('ds_guest_banner_dismissed', '1');
+      } catch {
+        // Ignore storage restrictions
+      }
     });
   }
 
@@ -1024,7 +1010,7 @@
   async function downloadWhatsAppPoster() {
     const s = window.__DS_SAVINGS__ || {};
     const userName = s.user_name || ctx.displayName || 'Ibu';
-    const groupName = s.community?.name || ctx.groupName || 'PKK Desa Panongan';
+    const groupName = s.community?.name || ctx.groupName || 'Kelompok PKK & Keluarga';
     const streak = Number(s.streak_count ?? 0);
     const commPct = `${s.community?.pct ?? 0}%`;
     const groupTag = s.group_tag || slugify(groupName).replace(/-/g, '');
@@ -1141,7 +1127,7 @@
   // Boot
   // --------------------------------------------------------------------------
   document.addEventListener('DOMContentLoaded', () => {
-    initViewMode();
+    initGuestBanner();
     initModals();
     initPinToggles();
     initTipsCarousel();

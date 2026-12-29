@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. 4 Kelompok PKK (Desa Panongan, Kab. Cirebon)
+        // 1. 4 Kelompok PKK & Keluarga
         $groupsData = [
             [
                 'name' => 'PKK Melati RT 04',

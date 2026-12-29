@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Kelola Referensi OJK')
+@section('page_title', 'Referensi OJK')
+@section('page_subtitle', 'Data edukasi simulasi cek legalitas')
 
 @section('content')
 <div class="page-title-block">

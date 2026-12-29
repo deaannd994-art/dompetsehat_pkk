@@ -6,13 +6,11 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OjkEntityController;
 use App\Http\Controllers\Admin\PkkGroupController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\DesignSystemController;
 use App\Http\Controllers\FinancialCheckController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoanSimulationController;
 use App\Http\Controllers\OjkCheckController;
 use App\Http\Controllers\SavingsController;
-use App\Http\Controllers\ShowcaseController;
 use Illuminate\Support\Facades\Route;
 
 // Auth & Guest Mode
@@ -46,10 +44,6 @@ Route::patch('/nabung-pkk/minggu/{week}', [SavingsController::class, 'toggleWeek
     ->whereNumber('week')
     ->name('savings.week.toggle');
 Route::post('/nabung-pkk/bagikan-wa', [SavingsController::class, 'shareWa'])->name('savings.share-wa');
-
-// Design System & 7-Frame Showcase
-Route::get('/design-system', [DesignSystemController::class, 'index'])->name('design-system');
-Route::get('/showcase', [ShowcaseController::class, 'index'])->name('showcase');
 
 // Admin Panel (Pengurus PKK — aggregate anonymous metrics + CRUD)
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function (): void {
