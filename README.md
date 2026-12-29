@@ -50,13 +50,6 @@ php artisan serve
 
 Default database menggunakan **SQLite** (`database/database.sqlite`), namun seluruh migration ditulis kompatibel dengan **MySQL/MariaDB**.
 
-### Konfigurasi Opsional (`.env`)
-
-- `DS_DEBT_SAFE_RATIO=30` — batas aman cicilan (%).
-- `DS_RICE_PRICE_PER_KG=15000` — asumsi harga beras untuk konversi dampak bunga.
-- `DS_WEEKLY_TARGET=100000` — target tabungan mingguan default.
-
----
 
 ## Pengujian Otomatis
 
